@@ -30,10 +30,10 @@ docker-up:
 	@$(CMD_DOCKER) up -d
 
 docker-down:
-	@$(CMD_DOCKER) down -v
+	@$(CMD_DOCKER) down
 
 docker-restart:
-	@$(CMD_DOCKER) down -v
+	@$(CMD_DOCKER) down
 	@$(CMD_DOCKER) up -d --build
 
 help:
@@ -45,5 +45,5 @@ help:
 	@echo "  make frontend-build   - Ejecutar 'npm run build' en frontend/"
 	@echo "  make frontend-dev     - Ejecutar 'npm run dev' en frontend/"
 	@echo "  make docker-up        - Levantar docker compose en background"
-	@echo "  make docker-down      - Detener y borrar volúmenes de docker compose"
-	@echo "  make docker-restart   - Down + up --build para recrear contenedores"
+	@echo "  make docker-down      - Detener contenedores conservando volúmenes"
+	@echo "  make docker-restart   - Down + up --build conservando volúmenes"
