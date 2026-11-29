@@ -109,8 +109,8 @@ Services:
 Makefile commands:
 
 - `make docker-up`: runs `docker compose up -d`.
-- `make docker-down`: stops services and removes volumes with `down -v`.
-- `make docker-restart`: recreates containers from a fresh build.
+- `make docker-down`: stops services and preserves the PostgreSQL data volume.
+- `make docker-restart`: recreates containers from a fresh build and preserves the PostgreSQL data volume.
 
 ## Local Installation
 
@@ -151,11 +151,13 @@ subpath.
 - `make frontend-dev`: starts Vite on `http://localhost:3002`.
 - `make frontend-build`: builds the frontend for production.
 - `make docker-up`: starts the Docker stack with PostgreSQL.
-- `make docker-down`: stops the Docker stack and removes volumes.
-- `make docker-restart`: recreates the Docker stack with a fresh build.
+- `make docker-down`: stops the Docker stack and preserves the PostgreSQL data volume.
+- `make docker-restart`: recreates the Docker stack with a fresh build and preserves the PostgreSQL data volume.
 
-Important: `make db-reset` does not reset PostgreSQL. To clear the Docker
-database, use `make docker-down` or `docker compose down -v`.
+Important: `make db-reset` does not reset PostgreSQL. `make docker-down` and
+`make docker-restart` preserve PostgreSQL data. The existing manual command
+`docker compose down -v` removes the volumes and deletes the Docker database;
+use it only when you intentionally want to discard that data.
 
 ## ETL
 
